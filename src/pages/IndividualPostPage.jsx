@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import CommentList from '../components/CommentList';
 import CommentForm from '../components/CommentForm';
+import { useAuth } from '../context/AuthContext';
 
 const API = 'https://jsonplaceholder.typicode.com';
 
 export default function IndividualPostPage() {
     const { id } = useParams();
+    const { isAuthenticated } = useAuth();
     const [post, setPost] = useState(null);
     const [user, setUser] = useState(null);
     const [comments, setComments] = useState([]);
@@ -59,14 +61,14 @@ export default function IndividualPostPage() {
         return (
             <div className="post-card">
                 <h2 className="post-title">{error}</h2>
-                <Link to="/" className="read-more"> Back to all posts</Link>
+                <Link to="/posts" className="read-more"> Back to all posts</Link>
             </div>
         );
     }
 
     return (
         <>
-            <Link to="/" className="read-more back-link">← Back to all posts</Link>
+            <Link to="/posts" className="read-more back-link">← Back to all posts</Link>
             <article className="post-card post-full">
                 <h2 className="post-title">{post.title}</h2>
                 <p className="post-content">{post.body}</p>
@@ -80,7 +82,16 @@ export default function IndividualPostPage() {
 
             <section className="comment-section">
                 <CommentList comments={comments} />
-                <CommentForm postId={post.id} onAdd={addComment} />
+                {isAuthenticated ? (
+                    <CommentForm postId={post.id} onAdd={addComment} />
+                ) : (
+                    <div className="login-prompt">
+                        <h3>Want to join the discussion?</h3>
+                        <p>
+                            <Link to="/login" state={{ from: `/posts/${id}` }}>Log in</Link> to leave a comment
+                        </p>
+                    </div>
+                )}
             </section>
         </>
     );

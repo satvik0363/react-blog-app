@@ -223,7 +223,7 @@ body {
   color: #64748b;
 }
 
-.comment-form label, .contact-form label {
+.comment-form label, .contact-form label, .login-form label {
   font-weight: 600;
   font-size: 0.9rem;
   color: #334155;
@@ -279,7 +279,266 @@ body {
   cursor: default;
 }
 
+.navbar a:hover {
+  color: #ffffff;
+}
+
+.nav-user {
+  color: #94a3b8;
+  margin-left: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.nav-logout {
+  margin-left: 1rem;
+  background: transparent;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-logout:hover {
+  color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.login-card .btn-group {
+  margin-top: 0.5rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.login-form .comment-input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.login-form .submit-btn {
+  align-self: stretch;
+  margin-top: 0.5rem;
+}
+
+.comment-input.input-invalid {
+  border-color: #b91c1c;
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  margin-top: -0.4rem;
+}
+
+.info-msg {
+  background-color: #dbeafe;
+  color: #1e40af;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.login-error {
+  background-color: #fee2e2;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.login-hint {
+  background-color: #f1f5f9;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.login-hint h4 {
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.login-hint code {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+
+.commenting-as {
+  margin-bottom: 0;
+}
+
+.login-prompt {
+  background-color: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.comment-section .login-prompt h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.login-prompt p {
+  color: #64748b;
+}
+
+.login-prompt a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 3.5rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 320px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero-eyebrow {
+  color: #93c5fd;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero-text {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  max-width: 34rem;
+  margin: 0 auto 1.75rem;
+}
+
+.hero-note {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.hero .btn-group {
+  justify-content: center;
+}
+
 @media (max-width: 640px) {
+  .nav-user,
+  .nav-logout {
+    margin-left: 0;
+  }
+
+  .hero {
+    padding: 2rem 1.25rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .btn-group .btn {
+    flex: 1 1 100%;
+  }
+
   .site-header {
     padding: 1rem;
   }
